@@ -1,0 +1,318 @@
+CI/CD Pipeline Setup
+Task: Create a simple CI/CD pipeline using Jenkins or GitHub Actions for a sample web app.
+
+Steps:
+
+Pull code from GitHub
+
+Build using Maven
+
+Package into Docker image
+
+Deploy on AWS EC2 instance
+
+Tested Skills: Git, Jenkins basics, Docker, AWS EC2, automation flow understanding.
+
+2. Cloud Infrastructure Provisioning
+Task: Use Terraform to provision a basic AWS infrastructure.
+
+Steps:
+
+Create a VPC with subnets
+
+Launch an EC2 instance
+
+Attach an S3 bucket
+
+Tested Skills: Terraform syntax, AWS basics (EC2, S3, IAM), Infrastructure as Code mindset.
+
+3. Docker & Containerization
+Task: Dockerize a simple Node.js or Python app.
+
+Steps:
+
+Write a Dockerfile
+
+Build and run the container locally
+
+Push image to Docker Hub
+
+Tested Skills: Docker basics, image creation, container lifecycle.
+
+4. Monitoring & Troubleshooting
+Task: Deploy a sample app and set up monitoring.
+
+Steps:
+
+Use AWS CloudWatch or Prometheus/Grafana
+
+Simulate high CPU load
+
+Show how you’d identify and troubleshoot the issue
+
+Tested Skills: Monitoring basics, problem-solving, debugging mindset.
+
+5. Linux & Networking Basics
+Task: Perform basic Linux and networking operations.
+
+Steps:
+
+Create a user, set permissions
+
+Configure a simple firewall rule
+
+Show IP, DNS resolution, and routing table
+
+Tested Skills: Linux commands, networking fundamentals, system administration basics.
+
+
+  Task 1: CI/CD Pipeline with Docker & AWS
+Objective: Automate build, test, and deployment of a sample web app.
+
+Steps & Solution:
+Clone a sample app from GitHub
+
+bash
+git clone https://github.com/sample-app.git
+cd sample-app
+Create a Jenkins pipeline (Declarative)
+
+groovy
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/sample-app.git'
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                sh 'docker build -t krishapatel/sample-app .'
+                sh 'docker push krishapatel/sample-app'
+            }
+        }
+        stage('Deploy to AWS EC2') {
+            steps {
+                sh 'ssh ec2-user@<EC2-IP> "docker run -d -p 8080:8080 krishapatel/sample-app"'
+            }
+        }
+    }
+}
+Outcome: Every code commit → Jenkins builds → Docker image → Deploys to AWS EC2 automatically.
+
+📝 PA Task 2: AWS Infrastructure with Terraform
+Objective: Provision basic cloud infra.
+
+Steps & Solution:
+Terraform configuration file (main.tf)
+
+hcl
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "web" {
+  ami           = "ami-0c1a7f89451184c8b"
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "Krisha-DevOps-Instance"
+  }
+}
+
+resource "aws_s3_bucket" "bucket" {
+  bucket = "krisha-devops-bucket"
+  acl    = "private"
+}
+Run Terraform commands
+
+bash
+terraform init
+terraform plan
+terraform apply
+Outcome: EC2 instance + S3 bucket created automatically with version-controlled code.
+
+📝 PA Task 3: Dockerize a Simple App
+Objective: Run app inside container.
+
+Steps & Solution:
+Dockerfile
+
+dockerfile
+FROM openjdk:11
+COPY target/sample-app.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
+Build & Run
+
+bash
+docker build -t krishapatel/sample-app .
+docker run -p 8080:8080 krishapatel/sample-app
+Outcome: App runs inside container, accessible at http://localhost:8080.
+
+📝 PA Task 4: Monitoring & Troubleshooting
+Objective: Monitor EC2 instance performance.
+
+Steps & Solution:
+Enable CloudWatch on EC2.
+
+Simulate load:
+
+bash
+stress --cpu 2 --timeout 60
+Check CloudWatch metrics (CPU, memory).
+
+If usage high → scale instance or enable auto-scaling.
+
+Outcome: You show ability to monitor and troubleshoot performance issues.
+
+
+  Dockerfile likh ke dikhao.”
+Solution (Example Dockerfile for Java App):
+
+dockerfile
+FROM openjdk:11
+COPY target/app.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
+👉 Ye Dockerfile ek Java application ko container mein run karne ke liye hai. Base image openjdk:11 use hoti hai, phir JAR file copy hoti hai aur entrypoint set hota hai.
+
+2️⃣ “Terraform se ek EC2 instance create karo.”
+Solution (main.tf example):
+
+hcl
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "example" {
+  ami           = "ami-0c1a7f89451184c8b"   # Amazon Linux AMI
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "Krisha-EC2"
+  }
+}
+👉 Is code ko run karne ke liye:
+
+bash
+terraform init
+terraform plan
+terraform apply
+Ye ek EC2 instance create karega AWS par.
+
+3️⃣ “Jenkins pipeline explain karo.”
+Solution (Explanation in Hinglish):  
+Jenkins pipeline ek automation flow hai jo code commit se deployment tak process handle karta hai.
+
+Stage 1: Checkout → GitHub se code fetch hota hai.
+
+Stage 2: Build → Maven ya build tool se code compile hota hai.
+
+Stage 3: Test → Automated tests run hote hain.
+
+Stage 4: Dockerize → Docker image banakar Docker Hub push hoti hai.
+
+Stage 5: Deploy → AWS EC2 ya Kubernetes cluster par deploy hota hai.
+
+👉 Isse manual kaam kam hota hai aur fast delivery possible hoti hai.
+
+4️⃣ “Linux ke 5 basic commands batao.”
+Solution:
+
+ls → files aur directories list karne ke liye
+
+cd → directory change karne ke liye
+
+pwd → current working directory dekhne ke liye
+
+chmod → file permissions change karne ke liye
+
+systemctl → services start/stop/manage karne ke liye
+
+5️⃣ “AWS EC2 aur S3 ka difference samjhao.”
+Solution (Simple Hinglish):
+
+EC2 (Elastic Compute Cloud): Ye ek virtual server hai jisme hum applications run karte hain. Example: website host karna.
+
+S3 (Simple Storage Service): Ye ek storage service hai jisme hum files, backups, aur data store karte hain. Example: images, logs, documents save karna.
+
+👉 EC2 = Compute (server), S3 = Storage (bucket).
+
+
+  Practical Task 1: Write a Dockerfile
+Task: Dockerize a simple Java application.
+Solution:
+
+dockerfile
+FROM openjdk:11
+COPY target/app.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
+👉 Ye Dockerfile ek Java app ko container mein run karta hai. Base image openjdk:11, phir JAR copy hoti hai, aur entrypoint set hota hai.
+
+📝 Practical Task 2: Terraform se EC2 Instance Create karo
+Task: AWS par ek EC2 instance launch karna.
+Solution (main.tf):
+
+hcl
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "example" {
+  ami           = "ami-0c1a7f89451184c8b"   # Amazon Linux AMI
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "Krisha-EC2"
+  }
+}
+👉 Run karne ke liye:
+
+bash
+terraform init
+terraform plan
+terraform apply
+Ye ek EC2 instance create karega AWS par.
+
+📝 Practical Task 3: Jenkins Pipeline Explain karo
+Task: CI/CD pipeline ka flow explain karna.
+Solution (Hinglish Explanation):
+
+Stage 1: Checkout → GitHub se code fetch hota hai.
+
+Stage 2: Build → Maven se code compile hota hai.
+
+Stage 3: Test → Automated tests run hote hain.
+
+Stage 4: Dockerize → Docker image banakar Docker Hub push hoti hai.
+
+Stage 5: Deploy → AWS EC2 ya Kubernetes cluster par deploy hota hai.
+
+👉 Ye pura process automated hota hai aur fast delivery ensure karta hai.
+
+📝 Practical Task 4: Linux ke 5 Basic Commands
+Solution:
+
+ls → files aur directories list karne ke liye
+
+cd → directory change karne ke liye
+
+pwd → current working directory dekhne ke liye
+
+chmod → file permissions change karne ke liye
+
+systemctl → services start/stop/manage karne ke liye
+
+📝 Practical Task 5: AWS EC2 vs S3 Difference
+Solution (Simple Hinglish):
+
+EC2 (Elastic Compute Cloud): Ye ek virtual server hai jisme hum applications run karte hain. Example: website host karna.
+
+S3 (Simple Storage Service): Ye ek storage service hai jisme hum files, backups aur data store karte hain. Example: images, logs, documents save karna.
+
+👉 EC2 = Compute (server), S3 = Storage (bucket).
